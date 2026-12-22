@@ -703,6 +703,7 @@ export const MullvadExitNodeDialog = GObject.registerClass(
        * @private
        */
       _clearList() {
+          this._selectedItem = null;
           this._listBox.destroy_all_children();
           this._locationItems = [];
       }
@@ -795,6 +796,7 @@ export const MullvadExitNodeDialog = GObject.registerClass(
        * @private
        */
       _createLocationItems(locations) {
+          const selectedId = this._tailscale.exit_node;
           locations.forEach(location => {
               const locationItem = new MullvadLocationItem(
                   location.city,
@@ -805,8 +807,8 @@ export const MullvadExitNodeDialog = GObject.registerClass(
                   location.countryCode
               );
 
-              // Check if this is the current exit node
-              if (this._tailscale.exit_node === location.bestNode.id) {
+              // An individual node can be selected instead of the city default.
+              if (location.nodes.some(node => node.id === selectedId)) {
                   locationItem.selected = true;
                   this._selectedItem = locationItem;
               }
